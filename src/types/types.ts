@@ -118,6 +118,7 @@ export interface useVoiceVisualizerParams {
   config?: {
     timeslice?: number;
     audioBitsPerSecond?: number;
+    decodeRecordedBlob?: boolean;
   };
 }
 

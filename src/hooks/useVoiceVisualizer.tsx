@@ -133,6 +133,12 @@ function useVoiceVisualizer({
       const audioSrcFromBlob = URL.createObjectURL(blob);
       setAudioSrc(audioSrcFromBlob);
 
+      // Decoding holds the whole recording as PCM, which can get a long recording's tab killed on iOS.
+      if (config?.decodeRecordedBlob === false) {
+        _setIsProcessingAudioOnComplete(false);
+        return;
+      }
+
       const audioBuffer = await blob.arrayBuffer();
       const audioContext = new AudioContext();
       const buffer = await audioContext.decodeAudioData(audioBuffer);
