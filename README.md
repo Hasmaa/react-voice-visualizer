@@ -116,6 +116,7 @@ const recorderControls = useVoiceVisualizer();
 | `onPausedAudioPlayback`  | `() => void`             | Callback function triggered when audio playback is paused.                                                                                                |
 | `onResumedAudioPlayback` | `() => void`             | Callback function triggered when audio playback is resumed.                                                                                               |
 | `onErrorPlayingAudio`    | `(error: Error) => void` | Callback function is invoked when an error occurs during the execution of `audio.play()`. It provides an opportunity to handle and respond to such error. |
+| `config.decodeRecordedBlob` | `boolean`             | Default `true`. When `false`, the recording is not decoded after it stops: `recordedBlob` and `audioSrc` are still set, but `bufferFromRecordedBlob` stays `null`, `duration` stays `0` and the recorded audio waveform and playback are not available. Use it for long recordings on devices with little memory. |
 
 ##### Returns
 
